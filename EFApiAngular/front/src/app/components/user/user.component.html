@@ -1,0 +1,31 @@
+<h1> Пользователи </h1>
+<a routerLink="">на главную</a>
+<div>
+    <p>
+        <label>Создание нового пользователя</label>
+        <input [(ngModel)]="text" />
+    </p>
+    <button (click)="add()">Добавить</button>
+    <p>
+        <input [(ngModel)]="search" />
+    </p>
+    <button (click)="get()">Поиск</button>
+</div>
+<table>    
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+        </tr>
+    </thead>
+    <tbody>
+    @for (item of items2; track item) {
+        <tr>
+            <td>{{item.id}}</td>
+            <td><input [(ngModel)]="item.name" /></td>
+            <td><button (click)="delete(item.id)">Удалить</button></td>
+            <td><button (click)="save(item)">Сохранить</button></td>
+        </tr>
+    }
+    </tbody>
+</table>

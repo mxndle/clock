@@ -1,0 +1,45 @@
+<h2>Главная </h2>
+<a routerLink="/user">Пользователи</a><br>
+<a routerLink="/programm">Программы</a>
+
+<div>
+    <p>
+        <label>Вывести</label>
+        
+        <input [(ngModel)]="id" />
+    </p>
+    <button (click)="getRights()">вывод</button>
+    
+</div>
+<table>    
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name User</th>
+            <th>Name Programm</th>
+            <th>CanCreate</th>
+            <th>CanDelete</th>
+            <th>CanExecute</th>
+            <th>CanEdit</th>
+            <th>ProgrammId</th>
+            <th>UserId</th>
+        </tr>
+    </thead>
+    <tbody>
+    @for (item of rights; track item) {
+        <tr>
+            <td>{{item.id}}</td>
+            <td>{{item.nameUser}}</td>
+            <td>{{item.nameProgramm}}</td>
+            <td>{{item.canCreate}}</td>
+            <td>{{item.canDelete}}</td>
+            <td>{{item.canExecute}}</td>
+            <td>{{item.canEdit}}</td>
+            <td>{{item.idProgramm}}</td>
+            <td>{{item.idUser}}</td>
+            <!--td><input [(ngModel)]="item.name" /></td-->
+        </tr>
+    }
+    </tbody>
+</table>
+        
